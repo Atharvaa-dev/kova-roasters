@@ -116,7 +116,7 @@ The seeded mocha costs ₹290. Size, oat milk and the extra shot each add ₹60.
 
 | Suite | Last local result | Coverage |
 | --- | ---: | --- |
-| Java default suite | 75 passed | Pricing, authentication, API contracts, transactions and concurrent requests |
+| Java default suite | 76 passed | Portfolio setup, pricing, authentication, API contracts, transactions and concurrent requests |
 | React and Vitest | 63 passed | Menu, checkout, table selection, pricing and 3D fallback behavior |
 | Redis integration | 2 passed | Cache reuse, invalidation and malformed entries |
 | MySQL concurrency | 8 passed | The same eight concurrency scenarios from the default suite, repeated on InnoDB |
@@ -131,6 +131,14 @@ The [Redis checks](docs/redis.md#verification) and [MySQL race tests](docs/mysql
 
 ## Deployment and monitoring
 
+### Single-service portfolio demo
+
+[Deploy a copy on Render](https://render.com/deploy?repo=https://github.com/Atharvaa-dev/kova-roasters) using the [free web service configuration](render.yaml). The Docker build bundles React with Spring Boot. The `portfolio` profile starts an in-memory H2 database with the menu, promos and rewards. MySQL and Redis are optional for local development and are not needed for this deployment.
+
+Register with fictional details to try checkout and reservations. The local demo logins are disabled on this profile. Accounts, orders and reservations disappear on restart. The [free service](https://render.com/docs/free) can sleep after 15 minutes of inactivity. Deploy later commits manually from Render.
+
+### Continuous integration
+
 The [GitHub Actions workflow](.github/workflows/ci-cd.yml) defines tests and a container smoke check for pushes and pull requests. A passing version tag such as `v1.0.0` publishes the tested image to GitHub Container Registry. A live deployment requires a separate host.
 
 | Guide | Use it to |
@@ -140,7 +148,7 @@ The [GitHub Actions workflow](.github/workflows/ci-cd.yml) defines tests and a c
 | [Redis](docs/redis.md) | Enable the optional cache and measure API response times |
 | [Monitoring](docs/monitoring.md) | Check readiness, open Grafana and test four Prometheus alerts |
 
-The local checks covered the bundled app and native Windows services. The Docker and Actions configurations passed static validation. A full Linux container run and registry publication remain unverified.
+The [first GitHub Actions run](https://github.com/Atharvaa-dev/kova-roasters/actions/runs/52781574792) passed the Linux container smoke test and the React, Java and database checks. Registry publication runs only for release tags.
 
 [Backend environment template](backend.env.example) · [Frontend environment template](frontend/.env.example) · [Image credits](frontend/public/images/ASSET_LICENSES.md)
 

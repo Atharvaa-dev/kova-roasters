@@ -64,6 +64,9 @@ public class AppProperties {
 
     public static class Seed {
         private boolean enabled = false;
+        private boolean catalogOnly;
+        public boolean isCatalogOnly() { return catalogOnly; }
+        public void setCatalogOnly(boolean catalogOnly) { this.catalogOnly = catalogOnly; }
         public boolean isEnabled() { return enabled; }
         public void setEnabled(boolean enabled) { this.enabled = enabled; }
     }

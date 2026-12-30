@@ -74,15 +74,15 @@ public class DataInitializer implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        if (!props.getSeed().isEnabled()) return;
+        if (!props.getSeed().isEnabled() && !props.getSeed().isCatalogOnly()) return;
         if (categoryRepo.count() > 0 || userRepo.count() > 0) {
             log.info("Database already seeded — skipping DataInitializer.");
             return;
         }
 
-        log.info("Seeding Kova Roasters Worli café catalog, users, orders, reviews & reservations...");
+        log.info("Seeding Kova Roasters Worli café catalog...");
 
-        // Categories (7)
+        // Categories
         Category c1 = categoryRepo.save(new Category("Espresso & Classics", "espresso-classics", "Balanced house-blend shots and velvety microfoam.", 1));
         Category c2 = categoryRepo.save(new Category("Signature Brews", "signature-brews", "House-crafted originals inspired by coastal Mumbai.", 2));
         Category c3 = categoryRepo.save(new Category("Cold Brew Bar", "cold-brew", "18-hour slow-steeped infusions with bright botanical twists.", 3));
@@ -149,17 +149,28 @@ public class DataInitializer implements ApplicationRunner {
         // Expanded Bakery & Desserts (+1)
         add(m, c7, "Pistachio Rose Tres Leches", "pistachio-rose-tres-leches", "Cardamom sponge soaked in three milks, crowned with rose mascarpone whip and roasted Iranian pistachios.", "Floral rose, sweet pistachio, airy sponge", "Chilled patisserie", "380", "pistachio-tres-leches", List.of("EGG", "VEG"), true, true, true, 12, true, CustomizationType.DESSERT);
 
+        // Promos
+        promoRepo.save(makePromo("FIRSTBREW", "20% off your first order (up to ₹200)", DiscountType.PERCENTAGE, "20", "0", "200", true, 14));
+        promoRepo.save(makePromo("WORLI15", "15% off orders above ₹400 (up to ₹150)", DiscountType.PERCENTAGE, "15", "400", "150", false, 29));
+        promoRepo.save(makePromo("MORNING50", "Flat ₹50 off orders above ₹250", DiscountType.FIXED, "50", "250", "50", false, 41));
+
+        // Loyalty rewards
+        rewardRepo.saveAll(List.of(
+            new RewardItem("FREE-ESPRESSO", "Complimentary Espresso or Americano", "Single or double house shot poured fresh at Worli bar.", 120),
+            new RewardItem("PASTRY-TREAT", "Artisan Bakery Pairing", "Redeem for one Butter Croissant or Brown Butter Brownie.", 200),
+            new RewardItem("POUROVER-FLIGHT", "Single-Origin Pour-Over Flight", "Side-by-side tasting of two Indian estate lots.", 350),
+            new RewardItem("KOVA-BAG-250", "250g Whole Bean Roaster Bag", "Take home our seasonal Chikmagalur or Ratnagiri lot.", 550)
+        ));
+
+        // Public portfolio deployments must never create the documented demo accounts.
+        if (props.getSeed().isCatalogOnly()) return;
+
         // Users
         User admin = makeUser("Arjun Mehta", "admin@kovaroasters.in", "+91 98201 11223", "Admin@123", Role.ADMIN);
         User barista = makeUser("Kabir Rao", "barista@kovaroasters.in", "+91 98209 77881", "Barista@123", Role.BARISTA);
         User maya = makeUser("Maya Deshmukh", "maya@kovaroasters.in", "+91 98204 55678", "Maya@123", Role.USER);
         User rohan = makeUser("Rohan Kulkarni", "rohan@example.com", "+91 98192 33445", "User@123", Role.USER);
         userRepo.saveAll(List.of(admin, barista, maya, rohan));
-
-        // Promos
-        promoRepo.save(makePromo("FIRSTBREW", "20% off your first order (up to ₹200)", DiscountType.PERCENTAGE, "20", "0", "200", true, 14));
-        promoRepo.save(makePromo("WORLI15", "15% off orders above ₹400 (up to ₹150)", DiscountType.PERCENTAGE, "15", "400", "150", false, 29));
-        promoRepo.save(makePromo("MORNING50", "Flat ₹50 off orders above ₹250", DiscountType.FIXED, "50", "250", "50", false, 41));
 
         // Dynamic date-relative orders across last 7 days so analytics charts stay lively
         int year = Year.now().getValue();
@@ -229,13 +240,6 @@ public class DataInitializer implements ApplicationRunner {
             new InventoryItem("PASTRY-BOX", "Kraft Bakery Boxes", "pcs", new BigDecimal("210.00"), new BigDecimal("60.00"))
         ));
 
-        // V2 Loyalty Rewards & Seeded Transactions
-        rewardRepo.saveAll(List.of(
-            new RewardItem("FREE-ESPRESSO", "Complimentary Espresso or Americano", "Single or double house shot poured fresh at Worli bar.", 120),
-            new RewardItem("PASTRY-TREAT", "Artisan Bakery Pairing", "Redeem for one Butter Croissant or Brown Butter Brownie.", 200),
-            new RewardItem("POUROVER-FLIGHT", "Single-Origin Pour-Over Flight", "Side-by-side tasting of two Indian estate lots.", 350),
-            new RewardItem("KOVA-BAG-250", "250g Whole Bean Roaster Bag", "Take home our seasonal Chikmagalur or Ratnagiri lot.", 550)
-        ));
         loyaltyTxRepo.saveAll(List.of(
             new LoyaltyTransaction(maya, 140, "EARN", "ORDER-KV-" + year + "-1001", "Earned from order KV-" + year + "-1001"),
             new LoyaltyTransaction(maya, 120, "EARN", "ORDER-KV-" + year + "-1003", "Earned from order KV-" + year + "-1003"),
@@ -293,7 +297,7 @@ public class DataInitializer implements ApplicationRunner {
         p.setMaxDiscountAmount(CustomizationPricingService.money(max));
         p.setFirstOrderOnly(firstOnly); p.setActive(true);
         p.setExpiresAt(LocalDate.now().plusDays(150));
-        p.setUsageLimit(500); p.setTimesUsed(used);
+        p.setUsageLimit(500); p.setTimesUsed(props.getSeed().isCatalogOnly() ? 0 : used);
         return p;
     }
 

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: kova-roasters
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: off
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: portfolio
+      - key: VITE_PORTFOLIO_DEMO
+        value: "true"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:MaxRAMPercentage=48 -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -Xss512k"

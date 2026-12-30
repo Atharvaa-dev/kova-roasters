@@ -79,6 +79,11 @@ export default function App() {
     <ErrorBoundary>
       <ScrollProgress />
       <ScrollToTop />
+      {import.meta.env.VITE_PORTFOLIO_DEMO === 'true' && (
+        <aside className="portfolio-notice no-print">
+          <strong>Portfolio demo</strong> · Use sample details. Orders and bookings are simulated and reset on restart.
+        </aside>
+      )}
       <Navbar />
       <Suspense fallback={<RouteFallback />}>
         <ReservationDraftProvider>

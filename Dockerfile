@@ -4,6 +4,7 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
 COPY frontend/ ./
+ARG VITE_PORTFOLIO_DEMO=false
 ENV VITE_API_MODE=http VITE_API_BASE_URL=/api/v1 VITE_SHOW_DEMO_CREDS=false
 RUN npm run build
 
