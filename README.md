@@ -1,5 +1,7 @@
 # Kova Roasters
 
+**[Open the live demo](https://kova-roasters.onrender.com/)** · The first visit after inactivity may take a few minutes. Please use sample details.
+
 A full-stack café ordering and table reservation app built with **Java, Spring Boot, MySQL and React**. Customers customize drinks in 3D, baristas manage a live queue, and staff track sales and stock.
 
 [Run locally](#run-locally) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Database](#database) · [Java design decisions](#java-design-decisions) · [Tests](#tests) · [Interview walkthrough](docs/java-interview.md)
