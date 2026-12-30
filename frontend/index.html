@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kova Roasters — Luxury specialty coffee roastery and all-day café serving single-origin pour-overs, cold brews, artisanal matcha, and curated plates."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kova Roasters — Specialty Coffee &amp; All-Day Café" />
+    <meta
+      property="og:description"
+      content="Small-batch Indian estates, 3D coffee craftsmanship, manual pour-overs, and warm all-day dining."
+    />
+    <meta property="og:image" content="/images/interior-main.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kova Roasters — Specialty Coffee &amp; All-Day Café" />
+    <meta
+      name="twitter:description"
+      content="Explore specialty pour-overs, interactive coffee customization, table reservations, and loyalty rewards."
+    />
+    <meta name="theme-color" content="#18120E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318120E'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23C49A6C' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23C49A6C'/%3E%3C/svg%3E" />
+    <title>Kova Roasters — Specialty Coffee &amp; All-Day Café</title>
+    <script>
+      if (location.pathname === '/') {
+        const image = document.createElement('link');
+        image.rel = 'preload';
+        image.as = 'image';
+        image.href = matchMedia('(max-width: 760px)').matches
+          ? '/images/kova-morning-mobile.webp' : '/images/kova-morning.webp';
+        document.head.appendChild(image);
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Kova Roasters",
+        "servesCuisine": ["Specialty Coffee", "Artisanal Bakery", "All-Day Breakfast"],
+        "priceRange": "₹₹",
+        "image": "/images/interior-main.webp",
+        "openingHours": "Mo-Su 07:00-23:00",
+        "description": "Demo specialty café portfolio application (address and hours are configurable placeholders)."
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kova_theme_v1');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

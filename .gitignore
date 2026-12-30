@@ -1,0 +1,59 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Project hygiene ###
+bin/
+.superpowers/
+/docs/superpowers/
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
+!.env.example
+*.env
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.pem
+*.key
+*.p12
+*.jks
+backup-*.sql
+*.sql.gz
+credentials.xml
+grafana-admin.xml
+client-*.cnf
+*.log
+

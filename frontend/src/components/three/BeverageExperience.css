@@ -1,0 +1,544 @@
+/* Kova Roasters V5 — Modular Interactive 3D Beverage Experience */
+
+.bev-exp {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+
+.bev-exp-full {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.bev-exp-info {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.bev-exp-title {
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  line-height: 1.08;
+  margin-top: var(--sp-1);
+}
+
+.bev-exp-lead {
+  font-size: 1.02rem;
+  line-height: 1.66;
+  max-width: 52ch;
+}
+
+.bev-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bev-drinks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bev-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.bev-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.bev-mode-btn:hover {
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.bev-mode-btn.active {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--cream);
+}
+
+[data-theme='dark'] .bev-mode-btn.active {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--espresso);
+}
+
+.bev-brew-btn {
+  border-color: var(--brass);
+  color: var(--brass-dark);
+}
+
+[data-theme='dark'] .bev-brew-btn {
+  color: var(--brass-light);
+}
+
+.bev-brew-btn:hover {
+  background: var(--brass-tint);
+}
+
+/* Live customization controls */
+.bev-customize-panel {
+  display: grid;
+  gap: 14px;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.bev-opt-group {
+  display: grid;
+  gap: 7px;
+}
+
+.bev-opt-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.bev-opt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Editorial Ingredient Legend */
+.bev-legend {
+  list-style: none;
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.bev-legend-item {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 4px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out), padding-left var(--t-fast) var(--ease-out);
+}
+
+.bev-legend-item:hover,
+.bev-legend-item.active {
+  background: var(--paper-soft);
+  padding-left: 10px;
+}
+
+.bev-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(24, 18, 14, 0.25);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.bev-legend-item strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.bev-legend-item span {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+/* Server-verified price & add-to-bag bar */
+.bev-purchase-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: var(--sp-4);
+  margin-top: var(--sp-2);
+  border-top: 1px solid var(--line-strong);
+}
+
+.bev-price-col {
+  display: grid;
+  gap: 2px;
+}
+
+.bev-price-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-light);
+}
+
+.bev-price-val {
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.bev-price-breakdown {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.bev-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bev-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.bev-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--brass-dark);
+}
+
+[data-theme='dark'] .bev-text-link {
+  color: var(--brass-light);
+}
+
+.bev-text-link.muted {
+  color: var(--muted);
+}
+
+.bev-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Right Stage Column */
+.bev-stage-col {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.bev-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.1;
+  max-height: 540px;
+  border-radius: var(--r-xl);
+  background: radial-gradient(circle at 46% 42%, var(--canvas-warm) 0%, var(--paper-soft) 100%);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.bev-stage-tall {
+  aspect-ratio: 4 / 4.35;
+  max-height: 620px;
+}
+
+[data-theme='dark'] .bev-stage {
+  background: radial-gradient(circle at 46% 42%, #291e16 0%, #14100d 100%);
+}
+
+.bev-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.bev-canvas:active {
+  cursor: grabbing;
+}
+
+.bev-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bev-fallback-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Real SVG Leader Lines + External Callout Labels */
+.bev-labels-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bev-leader-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bev-callout {
+  position: absolute;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 7px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.bev-callout .bev-swatch {
+  width: 10px;
+  height: 10px;
+  margin-top: 0;
+}
+
+.bev-callout.compact {
+  padding: 2px 8px 2px 5px;
+  font-size: 0.72rem;
+}
+
+.bev-callout:hover,
+.bev-callout.active {
+  border-color: var(--brass);
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+[data-theme='dark'] .bev-callout.active {
+  background: var(--brass);
+  color: var(--espresso);
+}
+
+/* Live Brew HUD */
+.bev-brew-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(24, 18, 14, 0.84);
+  color: #faf7f2;
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.bev-brew-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.bev-brew-bar > div {
+  height: 100%;
+  background: var(--brass);
+  transition: width 160ms linear;
+}
+
+/* Subtle Camera & Audio Controls */
+.bev-stage-tools {
+  position: absolute;
+  bottom: 34px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bev-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+  opacity: 0.88;
+  transition: opacity var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.bev-tool-btn:hover,
+.bev-tool-btn.active {
+  opacity: 1;
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.bev-quality-select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.bev-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.bev-selected-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--brass);
+  background: var(--paper);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 0.92rem;
+}
+
+.bev-selected-note p {
+  font-size: 0.88rem;
+  margin-top: 2px;
+}
+
+.bev-selected-note small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--brass-dark);
+}
+
+[data-theme='dark'] .bev-selected-note small {
+  color: var(--brass-light);
+}
+
+.bev-layer-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bev-layer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.bev-layer-pill .bev-swatch {
+  width: 10px;
+  height: 10px;
+  margin-top: 0;
+}
+
+.bev-layer-pill.active {
+  border-color: var(--brass);
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+@media (max-width: 1024px) {
+  .bev-exp,
+  .bev-exp-full {
+    grid-template-columns: 1fr;
+  }
+  .bev-stage-col {
+    position: static;
+    order: -1;
+  }
+  .bev-stage,
+  .bev-stage-tall {
+    max-height: 460px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bev-stage,
+  .bev-stage-tall {
+    aspect-ratio: 1 / 1.05;
+    max-height: 380px;
+  }
+  .bev-purchase-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+    background: var(--paper);
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-md);
+  }
+  .bev-stage-tools {
+    bottom: 32px;
+    right: 8px;
+  }
+}

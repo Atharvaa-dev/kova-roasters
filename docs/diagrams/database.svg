@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="790" viewBox="0 0 1080 790" role="img" aria-labelledby="title desc">
+  <title id="title">Kova Roasters core relational model</title>
+  <desc id="desc">Users own orders, cart lines, reviews and reservations. Each order has line items with an optional menu reference. Categories group menu items. Cart lines and reviews also reference menu items. Slot lock rows coordinate reservations by time, without a foreign key.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: #30241f }
+      .name { font-family: ui-monospace, Consolas, monospace; font-weight: 700; fill: #fffaf0; font-size: 21px }
+      .field { font-size: 19px }
+      .badge { font-size: 14px; font-weight: 700; fill: #8a4a21 }
+      .card { fill: #fffdfa; stroke: #d6c3ac; stroke-width: 1.5 }
+      .relation { stroke: #94572e; stroke-width: 2.5; fill: none }
+      .count { text-anchor: middle; fill: #784421; font-weight: 700; font-size: 17px }
+    </style>
+  </defs>
+  <rect width="1080" height="790" rx="20" fill="#f9f3ea"/>
+  <g transform="translate(28 26)">
+    <rect class="card" width="280" height="187" rx="14"/>
+    <path fill="#412c21" d="M0 14Q0 0 14 0H266Q280 0 280 14V49H0Z"/>
+    <text x="18" y="32" class="name" >users</text>
+    <text x="18" y="79" class="badge">PK</text>
+    <text x="62" y="79" class="field">id</text>
+    <text x="18" y="109" class="badge">UK</text>
+    <text x="62" y="109" class="field">email</text>
+    <text x="62" y="139" class="field">role</text>
+    <text x="62" y="169" class="field">enabled</text>
+  </g>
+  <g transform="translate(400 26)">
+    <rect class="card" width="280" height="187" rx="14"/>
+    <path fill="#412c21" d="M0 14Q0 0 14 0H266Q280 0 280 14V49H0Z"/>
+    <text x="18" y="32" class="name" >orders</text>
+    <text x="18" y="79" class="badge">PK</text>
+    <text x="62" y="79" class="field">id</text>
+    <text x="18" y="109" class="badge">FK</text>
+    <text x="62" y="109" class="field">user_id</text>
+    <text x="18" y="139" class="badge">UK</text>
+    <text x="62" y="139" class="field">order_number</text>
+    <text x="62" y="169" class="field">total_amount</text>
+  </g>
+  <g transform="translate(772 26)">
+    <rect class="card" width="280" height="187" rx="14"/>
+    <path fill="#412c21" d="M0 14Q0 0 14 0H266Q280 0 280 14V49H0Z"/>
+    <text x="18" y="32" class="name" >order_items</text>
+    <text x="18" y="79" class="badge">PK</text>
+    <text x="62" y="79" class="field">id</text>
+    <text x="18" y="109" class="badge">FK</text>
+    <text x="62" y="109" class="field">order_id</text>
+    <text x="18" y="139" class="badge">FK</text>
+    <text x="62" y="139" class="field">menu_item_id (optional)</text>
+    <text x="62" y="169" class="field">unit_price, quantity</text>
+  </g>
+  <g transform="translate(28 281)">
+    <rect class="card" width="280" height="187" rx="14"/>
+    <path fill="#412c21" d="M0 14Q0 0 14 0H266Q280 0 280 14V49H0Z"/>
+    <text x="18" y="32" class="name" >reservations</text>
+    <text x="18" y="79" class="badge">PK</text>
+    <text x="62" y="79" class="field">id</text>
+    <text x="18" y="109" class="badge">FK</text>
+    <text x="62" y="109" class="field">user_id</text>
+    <text x="62" y="139" class="field">reservation_date</text>
+    <text x="62" y="169" class="field">time_slot, table_code</text>
+  </g>
+  <g transform="translate(400 281)">
+    <rect class="card" width="280" height="187" rx="14"/>
+    <path fill="#412c21" d="M0 14Q0 0 14 0H266Q280 0 280 14V49H0Z"/>
+    <text x="18" y="32" class="name" >cart_items</text>
+    <text x="18" y="79" class="badge">PK</text>
+    <text x="62" y="79" class="field">id</text>
+    <text x="18" y="109" class="badge">FK</text>
+    <text x="62" y="109" class="field">user_id</text>
+    <text x="18" y="139" class="badge">FK</text>
+    <text x="62" y="139" class="field">menu_item_id</text>
+    <text x="62" y="169" class="field">options_hash, quantity</text>
+  </g>
+  <g transform="translate(772 281)">
+    <rect class="card" width="280" height="187" rx="14"/>
+    <path fill="#335949" d="M0 14Q0 0 14 0H266Q280 0 280 14V49H0Z"/>
+    <text x="18" y="32" class="name" >menu_items</text>
+    <text x="18" y="79" class="badge">PK</text>
+    <text x="62" y="79" class="field">id</text>
+    <text x="18" y="109" class="badge">FK</text>
+    <text x="62" y="109" class="field">category_id</text>
+    <text x="62" y="139" class="field">price, stock_quantity</text>
+    <text x="62" y="169" class="field">version</text>
+  </g>
+  <g transform="translate(28 536)">
+    <rect class="card" width="280" height="187" rx="14"/>
+    <path fill="#7b5b42" d="M0 14Q0 0 14 0H266Q280 0 280 14V49H0Z"/>
+    <text x="18" y="32" class="name" style="font-size:16.5px">reservation_slot_locks</text>
+    <text x="18" y="79" class="badge">PK</text>
+    <text x="62" y="79" class="field">starts_at</text>
+    <text x="62" y="109" class="field">revision</text>
+  </g>
+  <text x="168" y="686" text-anchor="middle" font-size="17" font-style="italic" fill="#76543b">Independent lock per slot</text>
+  <g transform="translate(400 536)">
+    <rect class="card" width="280" height="187" rx="14"/>
+    <path fill="#412c21" d="M0 14Q0 0 14 0H266Q280 0 280 14V49H0Z"/>
+    <text x="18" y="32" class="name" >reviews</text>
+    <text x="18" y="79" class="badge">PK</text>
+    <text x="62" y="79" class="field">id</text>
+    <text x="18" y="109" class="badge">FK</text>
+    <text x="62" y="109" class="field">user_id</text>
+    <text x="18" y="139" class="badge">FK</text>
+    <text x="62" y="139" class="field">menu_item_id</text>
+    <text x="62" y="169" class="field">rating, comment</text>
+  </g>
+  <g transform="translate(772 536)">
+    <rect class="card" width="280" height="187" rx="14"/>
+    <path fill="#335949" d="M0 14Q0 0 14 0H266Q280 0 280 14V49H0Z"/>
+    <text x="18" y="32" class="name" >categories</text>
+    <text x="18" y="79" class="badge">PK</text>
+    <text x="62" y="79" class="field">id</text>
+    <text x="18" y="109" class="badge">UK</text>
+    <text x="62" y="109" class="field">slug</text>
+    <text x="62" y="139" class="field">name</text>
+    <text x="62" y="169" class="field">display_order</text>
+  </g>
+  <path class="relation" d="M308 96h92"/>
+  <text x="324" y="87" class="count">1</text>
+  <text x="384" y="87" class="count">N</text>
+  <path class="relation" d="M680 96h92"/>
+  <text x="696" y="87" class="count">1</text>
+  <text x="756" y="87" class="count">N</text>
+  <path class="relation" d="M168 213v68"/>
+  <text x="184" y="236" class="count">1</text>
+  <text x="184" y="271" class="count">N</text>
+  <path class="relation" d="M912 213v68"/>
+  <text x="928" y="236" class="count">N</text>
+  <text x="937" y="271" class="count">0..1</text>
+  <path class="relation" d="M912 468v68"/>
+  <text x="928" y="491" class="count">N</text>
+  <text x="928" y="526" class="count">1</text>
+  <path class="relation" d="M680 365h92"/>
+  <text x="696" y="356" class="count">N</text>
+  <text x="756" y="356" class="count">1</text>
+  <path class="relation" d="M308 175H354V637H400M354 382H400"/>
+  <text x="324" y="166" class="count">1</text>
+  <text x="384" y="373" class="count">N</text>
+  <text x="384" y="628" class="count">N</text>
+  <path class="relation" d="M772 431H726V637H680"/>
+  <text x="756" y="422" class="count">1</text>
+  <text x="696" y="628" class="count">N</text>
+  <g fill="#94572e"><circle cx="354" cy="382" r="5"/></g>
+  <text x="540" y="765" font-size="17" text-anchor="middle">PK = primary key　 ·　 FK = foreign key　 ·　 UK = unique key　 ·　 N = many　 ·　 0..1 = optional</text>
+</svg>

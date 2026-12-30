@@ -1,0 +1,140 @@
+/* Kova Roasters V3 — Luxury Specialty Coffee Design System Tokens */
+:root {
+  color-scheme: light;
+
+  /* Core Brand Palette */
+  --espresso: #18120e;
+  --roast: #593824;
+  --chocolate: #321f16;
+  --gold: #c49a6c;
+  --cream: #f5ebdd;
+  --beige: #e8dccb;
+  --sage: #64745a;
+  --charcoal: #121212;
+  --warm-white: #faf7f2;
+
+  /* Surfaces & Ink (Light Editorial Theme) */
+  --canvas: #fbf4e8;
+  --canvas-warm: #f4e6d3;
+  --paper: #fffcf6;
+  --paper-soft: #f4e7d6;
+  --header-bg: rgba(255, 250, 241, 0.94);
+  --header-scrolled: rgba(255, 250, 241, 0.98);
+  --toolbar-bg: rgba(251, 244, 232, 0.97);
+  --ink: #2b180e;
+  --ink-soft: #4b3021;
+  --muted: #68503f;
+  --muted-light: #806347;
+  --line: #e6d4be;
+  --line-strong: #cdb296;
+
+  /* Action Tokens */
+  --brand-deep: #492614;
+  --brand: #713d22;
+  --brand-dark: #522a17;
+  --brand-tint: #f5dfc3;
+  --brass: #d19a59;
+  --brass-dark: #8c4c20;
+  --brass-light: #edc38d;
+  --brass-tint: #f6e4c8;
+  --on-brand: #fffaf0;
+  --focus-ring: rgba(157, 85, 31, 0.26);
+  --footer-bg: #18120e;
+  --row-hover: #f7eada;
+
+  /* Semantic */
+  --success: #315941;
+  --success-bg: #e5eee0;
+  --warning: #845018;
+  --warning-bg: #f8eedb;
+  --danger: #9f3c33;
+  --danger-bg: #f8e6e4;
+  --info: #3a5d6c;
+  --info-bg: #e7f0f2;
+
+  /* Typography — 2 Primary Families */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-num: var(--font-sans);
+
+  /* 8px Spacing Scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+  --sp-28: 112px;
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 2px 6px rgba(88, 49, 15, .05);
+  --shadow-sm: 0 6px 20px rgba(88, 49, 15, .08);
+  --shadow-md: 0 14px 34px rgba(24, 18, 14, 0.1);
+  --shadow-lg: 0 24px 56px rgba(18, 12, 8, 0.18);
+
+  /* Layout */
+  --max-width: 1280px;
+  --nav-height: 76px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-std: 250ms;
+  --t-slow: 450ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --canvas: #121212;
+  --canvas-warm: #18120e;
+  --paper: #1d1713;
+  --paper-soft: #261e18;
+  --header-bg: rgba(18, 18, 18, 0.86);
+  --header-scrolled: rgba(24, 18, 14, 0.97);
+  --toolbar-bg: rgba(18, 18, 18, 0.96);
+  --ink: #f5ebdd;
+  --ink-soft: #dfd0bc;
+  --muted: #b8a590;
+  --muted-light: #96836f;
+  --line: #31261f;
+  --line-strong: #46362b;
+
+  --brand-deep: #c49a6c;
+  --brand: #c49a6c;
+  --brand-dark: #b08657;
+  --brand-tint: #2a2019;
+  --brass: #c49a6c;
+  --brass-dark: #d8b285;
+  --brass-light: #e2c59f;
+  --brass-tint: #32251a;
+  --on-brand: #18120e;
+  --focus-ring: rgba(196, 154, 108, 0.34);
+  --footer-bg: #0e0a08;
+  --row-hover: #241b15;
+
+  --success: #8fa981;
+  --success-bg: #1d271a;
+  --warning: #dfad62;
+  --warning-bg: #2f2314;
+  --danger: #e48078;
+  --danger-bg: #341d1b;
+  --info: #89b7c7;
+  --info-bg: #19282e;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.6);
+}

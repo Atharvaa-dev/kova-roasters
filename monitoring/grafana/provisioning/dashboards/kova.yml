@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: Kova
+    type: file
+    allowUiUpdates: false
+    options:
+      path: $KOVA_DASHBOARDS_PATH

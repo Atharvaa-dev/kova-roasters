@@ -1,0 +1,44 @@
+/* Kova Roasters V5 — Dedicated 3D Experience Page */
+
+.experience-page {
+  display: grid;
+  gap: var(--sp-8);
+}
+
+.exp-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.exp-story-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--brass-dark);
+}
+
+[data-theme='dark'] .exp-story-link {
+  color: var(--brass-light);
+}
+
+.exp-story-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.exp-header {
+  max-width: 720px;
+}
+
+.exp-header h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  margin: var(--sp-2) 0 var(--sp-3);
+  line-height: 1.06;
+}
+
+.exp-header p {
+  font-size: clamp(1rem, 1.25vw, 1.08rem);
+  line-height: 1.68;
+}

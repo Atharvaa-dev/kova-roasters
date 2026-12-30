@@ -1,0 +1,238 @@
+/* Kova Roasters V3 — Base Reset, Typography & 8px Layout Primitives */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.96rem + 0.14vw, 1.0625rem);
+  line-height: 1.68;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+[data-theme='light'] body {
+  background:
+    radial-gradient(ellipse 76% 500px at 0 0, #fffcf6 0%, transparent 100%),
+    var(--canvas);
+  accent-color: var(--brand);
+}
+
+[data-theme='light'] :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--brass-dark);
+}
+
+#root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root > main,
+#root > div > main {
+  flex: 1 0 auto;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--espresso);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--sp-4);
+  z-index: 500;
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  background: var(--espresso);
+  color: var(--cream);
+  font-weight: 600;
+  transition: top var(--t-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: var(--sp-4);
+}
+
+.price-num,
+.kpi-card strong,
+.product-price,
+.detail-price,
+.num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Centered Container — consistent 1280px boundaries */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--sp-10);
+}
+
+.page-shell {
+  padding-block: var(--sp-12) var(--sp-20);
+  min-height: calc(100vh - var(--nav-height) - 240px);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-8);
+}
+
+.page-header h1 {
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  margin-top: var(--sp-2);
+}
+
+.page-header p {
+  max-width: 580px;
+  margin-top: var(--sp-2);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  color: var(--brass-dark);
+}
+
+[data-theme='dark'] .eyebrow {
+  color: var(--brass-light);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.eyebrow.plain::before {
+  display: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding-inline: var(--sp-8);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 64px;
+  }
+  .container {
+    padding-inline: var(--sp-4);
+  }
+  .page-shell {
+    padding-block: var(--sp-8) var(--sp-16);
+  }
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #18120e;
+  }
+}

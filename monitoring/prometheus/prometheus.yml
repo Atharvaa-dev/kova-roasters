@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 15s
+  scrape_timeout: 8s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: kova
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['app:9085']

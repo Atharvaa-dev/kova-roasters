@@ -1,0 +1,18 @@
+# Only send inputs needed by the production build.
+**
+!pom.xml
+!mvnw
+!.mvn/wrapper/maven-wrapper.properties
+!src/main/**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/public/**
+!frontend/src/**
+**/.env*
+**/*.log
+**/backup-*.sql
+**/credentials.xml
+**/*.pem
+**/*.key

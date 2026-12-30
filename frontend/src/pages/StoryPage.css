@@ -1,0 +1,586 @@
+/* Kova Roasters V4 — Luxury Editorial Coffee Magazine Story Page */
+
+.story-page {
+  overflow-x: clip;
+}
+
+/* Shared Story Section Rhythm */
+.st-section {
+  padding: clamp(56px, 7vw, 108px) 0;
+}
+
+.st-section.tinted {
+  background: var(--canvas-warm);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+[data-theme='dark'] .st-section.tinted {
+  background: #17120e;
+}
+
+.st-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--sp-8);
+  margin-bottom: var(--sp-10);
+}
+
+.st-head h2 {
+  font-size: clamp(2rem, 3.6vw, 3.35rem);
+  margin-top: var(--sp-2);
+  line-height: 1.08;
+}
+
+.st-head-aside {
+  max-width: 400px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+/* 01 — Editorial Story Hero */
+.st-hero {
+  padding: clamp(36px, 5vw, 72px) 0 clamp(48px, 6vw, 88px);
+}
+
+.st-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.st-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4.65rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  margin-top: var(--sp-3);
+}
+
+.st-hero h1 em {
+  font-style: italic;
+  color: var(--brass-dark);
+  font-weight: 400;
+}
+
+[data-theme='dark'] .st-hero h1 em {
+  color: var(--brass-light);
+}
+
+.st-hero-sub {
+  margin-top: var(--sp-6);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.9vw, 1.48rem);
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 500px;
+}
+
+.st-hero-desc {
+  margin-top: var(--sp-4);
+  font-size: clamp(1rem, 1.25vw, 1.08rem);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.st-hero-rule {
+  width: 64px;
+  height: 1.5px;
+  background: var(--brass);
+  margin: var(--sp-6) 0;
+}
+
+.st-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.st-hero-media {
+  aspect-ratio: 4 / 3.4;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.st-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 02 — Where Our Coffee Begins (55% image / 45% text, zero boxes) */
+.st-begins-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+}
+
+.st-begins-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.st-begins-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st-begins-copy h2 {
+  font-size: clamp(2rem, 3.5vw, 3.15rem);
+  margin: var(--sp-2) 0 var(--sp-4);
+}
+
+.st-begins-copy p {
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 1.75;
+  max-width: 58ch;
+  margin-bottom: var(--sp-4);
+}
+
+.st-begins-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--line-strong);
+  margin: var(--sp-6) 0;
+}
+
+.st-begins-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6) var(--sp-10);
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.st-begins-meta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+/* 03 — Borderless Editorial Origins Showcase */
+.st-origins-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-8);
+}
+
+.st-origin-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-origin-media {
+  aspect-ratio: 3 / 2.2;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.st-origin-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease-out);
+}
+
+.st-origin-item:hover .st-origin-media img {
+  transform: scale(1.04);
+}
+
+.st-origin-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brass-dark);
+  letter-spacing: 0.04em;
+}
+
+[data-theme='dark'] .st-origin-meta {
+  color: var(--brass-light);
+}
+
+.st-origin-item h3 {
+  font-size: clamp(1.38rem, 2vw, 1.65rem);
+  color: var(--ink);
+}
+
+.st-origin-item p {
+  font-size: 1rem;
+  line-height: 1.68;
+  max-width: 44ch;
+}
+
+.st-roasting-note {
+  margin-top: var(--sp-12);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--sp-6);
+  align-items: baseline;
+}
+
+.st-roasting-note strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.st-roasting-note span {
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+/* 04 — The Art of Brewing (Numbered hairline list, ZERO boxes) */
+.st-craft-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.st-craft-media {
+  position: sticky;
+  top: calc(var(--nav-height) + 28px);
+  aspect-ratio: 4 / 4.2;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.st-craft-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st-craft-content h2 {
+  font-size: clamp(2rem, 3.5vw, 3.15rem);
+  margin-top: var(--sp-2);
+}
+
+.st-craft-lead {
+  font-size: 1.06rem;
+  line-height: 1.72;
+  margin-top: var(--sp-4);
+  max-width: 56ch;
+}
+
+.craft-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: var(--sp-8);
+  border-top: 1px solid var(--line);
+}
+
+.craft-pillar {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--sp-4);
+  align-items: start;
+  padding: 22px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  transition: padding-left var(--t-std) var(--ease-out);
+}
+
+.craft-pillar:hover {
+  padding-left: 6px;
+}
+
+.craft-num {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--brass-dark);
+  padding-top: 4px;
+}
+
+[data-theme='dark'] .craft-num {
+  color: var(--brass-light);
+}
+
+.craft-pillar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.8vw, 1.4rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.craft-pillar span {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+/* 05 — Interactive 3D Beverage Viewer styles live in components/three/BeverageExperience.css */
+
+/* 07 — Behind the Bar Asymmetrical Gallery */
+.st-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.st-gallery-btn {
+  padding: 0;
+  border: 0;
+  background: var(--canvas-warm);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+}
+
+.st-gallery-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease-out);
+}
+
+.st-gallery-btn:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-primary {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-small {
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-wide {
+  grid-column: span 3;
+  aspect-ratio: 21 / 8;
+}
+
+/* 08 — Borderless Two-Column Editorial FAQ */
+.st-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.st-faq-intro h2 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  margin: var(--sp-2) 0 var(--sp-3);
+}
+
+.st-faq-intro p {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 34ch;
+}
+
+.editorial-faq-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.editorial-faq-item {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.editorial-faq-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  background: transparent;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.editorial-faq-trigger:hover {
+  color: var(--brand);
+}
+
+.editorial-faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--brass-dark);
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .editorial-faq-icon {
+  color: var(--brass-light);
+}
+
+.editorial-faq-answer {
+  padding: 0 0 22px;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* 09 — Cinematic Full-Width Closing CTA */
+.st-closing {
+  position: relative;
+  overflow: hidden;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  padding: clamp(64px, 9vw, 112px) 0;
+  background: var(--espresso);
+}
+
+.st-closing-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+}
+
+.st-closing-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 18, 14, 0.56) 0%, rgba(24, 18, 14, 0.78) 100%);
+}
+
+.st-closing-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 660px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.st-closing-inner h2 {
+  font-size: clamp(2.2rem, 4.4vw, 3.85rem);
+  color: #faf7f2;
+  margin: var(--sp-3) 0 var(--sp-4);
+}
+
+.st-closing-inner p {
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.68;
+  color: #e4d8ca;
+  max-width: 52ch;
+}
+
+.st-closing-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+}
+
+.st-ghost-light {
+  background: rgba(250, 247, 242, 0.12);
+  color: #faf7f2;
+  border-color: rgba(250, 247, 242, 0.4);
+}
+
+.st-ghost-light:hover:not(:disabled) {
+  background: rgba(250, 247, 242, 0.22);
+  color: #fff;
+}
+
+/* Lightbox */
+.st-lightbox {
+  position: relative;
+  max-width: min(920px, 94vw);
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.st-lightbox img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: cover;
+  display: block;
+}
+
+.st-lightbox p {
+  padding: 14px 18px;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.st-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+}
+
+@media (max-width: 1024px) {
+  .st-hero-grid,
+  .st-begins-grid,
+  .st-craft-grid,
+  .st-faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .st-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+  .st-craft-media {
+    position: static;
+  }
+  .st-origins-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .st-roasting-note {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+  }
+}
+
+@media (max-width: 640px) {
+  .st-origins-grid,
+  .st-gallery {
+    grid-template-columns: 1fr;
+  }
+  .gallery-primary,
+  .gallery-wide {
+    grid-column: span 1;
+    grid-row: span 1;
+    aspect-ratio: 4 / 3;
+  }
+  .st-closing {
+    min-height: 380px;
+  }
+}

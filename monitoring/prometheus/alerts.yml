@@ -1,0 +1,30 @@
+groups:
+  - name: kova
+    rules:
+      - alert: KovaScrapeDown
+        expr: up{job="kova"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: Prometheus cannot reach Kova. Check the app process and management listener.
+      - alert: KovaDatabaseUnavailable
+        expr: kova_database_up{job="kova"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: The Kova database health check is failing. Check MySQL and the connection pool.
+      - alert: KovaRedisUnavailable
+        expr: kova_redis_up{job="kova"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Redis is unavailable. Check cache connectivity and database load.
+      - alert: KovaApiErrors
+        expr: |
+          sum(rate(http_server_requests_seconds_count{job="kova",uri=~"/api/v1/.*",uri!="/api/v1/health",status=~"5.."}[5m]))
+          / sum(rate(http_server_requests_seconds_count{job="kova",uri=~"/api/v1/.*",uri!="/api/v1/health"}[5m])) > 0.05
+          and sum(increase(http_server_requests_seconds_count{job="kova",uri=~"/api/v1/.*",uri!="/api/v1/health"}[5m])) >= 20
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: More than 5% of Kova API requests returned server errors. Check application logs.

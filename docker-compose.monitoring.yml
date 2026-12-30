@@ -1,0 +1,40 @@
+services:
+  app:
+    environment:
+      # Internal container network only. No host mapping for management port 9085.
+      MANAGEMENT_SERVER_ADDRESS: 0.0.0.0
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=1GB
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - kova_prometheus_data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/kova-dashboards/kova.json
+      KOVA_DASHBOARDS_PATH: /var/lib/kova-dashboards
+      KOVA_PROMETHEUS_URL: http://prometheus:9090
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/kova-dashboards:ro
+      - kova_grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  kova_prometheus_data:
+  kova_grafana_data:

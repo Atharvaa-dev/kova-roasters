@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="556" viewBox="0 0 1080 556" role="img" aria-labelledby="title desc">
+  <title id="title">Kova Roasters application architecture</title>
+  <desc id="desc">A React single-page app makes REST requests to a Spring Boot monolith. Services use an optional Redis cache and Spring Data JPA with MySQL or H2. Order events return over SSE after commit. Prometheus scrapes Actuator and Grafana queries Prometheus.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: #30241f }
+      .title { font-size: 24px; font-weight: 700 }
+      .body { font-size: 18px; fill: #5b4940 }
+      .label { font-size: 15px; font-weight: 700; letter-spacing: 1.6px; fill: #88512e }
+      .link { font-size: 16px; font-weight: 600; fill: #714120; text-anchor: middle }
+      .card { fill: #fffdf9; stroke: #d8c5ad; stroke-width: 1.6 }
+      .line { stroke: #94572e; stroke-width: 2.6; fill: none; marker-end: url(#tip) }
+    </style>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#94572e"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="556" rx="20" fill="#f9f3ea"/>
+  <rect class="card" x="30" y="90" width="253" height="254" rx="16"/>
+  <text class="label" x="53" y="124">BROWSER</text>
+  <text class="title" x="53" y="162">React storefront</text>
+  <text class="body" x="53" y="198">Menu and 3D studio</text>
+  <text class="body" x="53" y="226">Cart and reservations</text>
+  <path d="M53 248H260" stroke="#d8c5ad"/>
+  <text class="body" x="53" y="280">Kitchen queue</text>
+  <text class="body" x="53" y="308">Admin reports</text>
+  <rect x="390" y="26" width="330" height="368" fill="#34211a" rx="18"/>
+  <text class="title" x="555" y="68" text-anchor="middle" style="fill:#fff1d9">Spring Boot</text>
+  <rect x="410" y="90" width="290" height="65" fill="#f4e2c8" rx="10"/>
+  <text x="555" y="130" font-weight="600" text-anchor="middle" font-size="20">Security and controllers</text>
+  <path d="M555 155V190M555 274V308" stroke="#e8c599" stroke-width="2.5"/>
+  <path d="M548 179L555 187L562 179M548 297L555 305L562 297" stroke="#e8c599" fill="none" stroke-width="2.5"/>
+  <rect x="410" y="190" width="290" height="84" fill="#fffaf1" rx="10"/>
+  <text x="555" y="223" font-weight="700" text-anchor="middle" font-size="21">Transactional services</text>
+  <text class="body" x="555" y="251" text-anchor="middle">Pricing, orders, bookings</text>
+  <rect x="410" y="308" width="290" height="65" fill="#f4e2c8" rx="10"/>
+  <text x="555" y="348" font-weight="600" text-anchor="middle" font-size="20">Spring Data JPA</text>
+  <path class="line" d="M283 130H387"/>
+  <text class="link" x="335" y="116">REST</text>
+  <path class="line" d="M390 244H286" stroke-dasharray="7 4"/>
+  <text class="link" x="336" y="230">SSE</text>
+  <text class="link" x="336" y="268" style="font-size:14px">after commit</text>
+  <text class="label" x="812" y="63">DATA STORES</text>
+  <rect class="card" x="810" y="88" width="240" height="133" rx="15"/>
+  <text class="title" x="832" y="125">Redis</text>
+  <text class="body" x="832" y="159">Optional menu cache</text>
+  <text class="body" x="832" y="187">5-minute expiry</text>
+  <path class="line" d="M720 222H763V164H807"/>
+  <rect class="card" x="810" y="260" width="240" height="134" rx="15"/>
+  <text class="title" x="832" y="297">MySQL</text>
+  <text class="body" x="832" y="331">Flyway migrations</text>
+  <text class="body" x="832" y="359">H2 for local demos</text>
+  <path class="line" d="M720 342H807"/>
+  <text class="link" x="765" y="328">SQL</text>
+  <path d="M30 420H1050" stroke="#d8c5ad" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <rect x="30" y="445" width="253" height="86" rx="13" fill="#e4ebde"/>
+    <text x="156" y="481" class="title" style="fill:#2c4c3b">Grafana</text>
+    <text x="156" y="509" class="body">Dashboard</text>
+    <rect x="414" y="445" width="253" height="86" rx="13" fill="#e4ebde"/>
+    <text x="540" y="481" class="title" style="fill:#2c4c3b">Prometheus</text>
+    <text x="540" y="509" class="body">Metrics and alerts</text>
+    <rect x="797" y="445" width="253" height="86" rx="13" fill="#e4ebde"/>
+    <text x="923" y="481" class="title" style="fill:#2c4c3b">Actuator</text>
+    <text x="923" y="509" class="body">Management port 9085</text>
+  </g>
+  <path class="line" d="M283 490H410"/>
+  <text class="link" x="348" y="477">queries</text>
+  <path class="line" d="M667 490H794"/>
+  <text class="link" x="732" y="477">scrapes</text>
+</svg>

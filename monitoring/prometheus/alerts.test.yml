@@ -1,0 +1,63 @@
+rule_files: [alerts.yml]
+evaluation_interval: 15s
+tests:
+  - name: Outages trigger only after their waiting periods
+    interval: 15s
+    input_series:
+      - series: 'up{job="kova"}'
+        values: '0x12'
+      - series: 'kova_database_up{job="kova"}'
+        values: '0x12'
+      - series: 'kova_redis_up{job="kova"}'
+        values: '0x12'
+    alert_rule_test:
+      - eval_time: 45s
+        alertname: KovaScrapeDown
+        exp_alerts: []
+      - eval_time: 1m
+        alertname: KovaScrapeDown
+        exp_alerts:
+          - exp_labels: {job: kova, severity: critical}
+            exp_annotations:
+              summary: Prometheus cannot reach Kova. Check the app process and management listener.
+      - eval_time: 1m
+        alertname: KovaDatabaseUnavailable
+        exp_alerts:
+          - exp_labels: {job: kova, severity: critical}
+            exp_annotations:
+              summary: The Kova database health check is failing. Check MySQL and the connection pool.
+      - eval_time: 1m
+        alertname: KovaRedisUnavailable
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: KovaRedisUnavailable
+        exp_alerts:
+          - exp_labels: {job: kova, severity: warning}
+            exp_annotations:
+              summary: Redis is unavailable. Check cache connectivity and database load.
+  - name: Sustained API errors with meaningful traffic
+    interval: 15s
+    input_series:
+      - series: 'http_server_requests_seconds_count{job="kova",uri="/api/v1/menu",status="200"}'
+        values: '0+9x25'
+      - series: 'http_server_requests_seconds_count{job="kova",uri="/api/v1/menu",status="500"}'
+        values: '0+1x25'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: KovaApiErrors
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: More than 5% of Kova API requests returned server errors. Check application logs.
+  - name: Low traffic and disabled cache remain quiet
+    interval: 15s
+    input_series:
+      - series: 'http_server_requests_seconds_count{job="kova",uri="/api/v1/menu",status="500"}'
+        values: '0 1x24'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: KovaApiErrors
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: KovaRedisUnavailable
+        exp_alerts: []

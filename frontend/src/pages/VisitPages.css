@@ -1,0 +1,263 @@
+/* Reserve and Brew Finder share the same reading width and type scale. */
+.visit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 88px);
+  padding-top: clamp(28px, 3.3vw, 52px);
+  line-height: 1.5;
+}
+.visit-layout :is(h1, h2, h3) {
+  letter-spacing: normal;
+  line-height: 1.22;
+}
+.visit-intro { margin-bottom: 26px; }
+.visit-intro h1 {
+  font-size: clamp(2.1rem, 3.85vw, 3.3rem);
+  margin: 7px 0 10px;
+}
+.visit-intro p { font-size: 1rem; line-height: 1.65; }
+.visit-main, .visit-layout .field { min-width: 0; }
+.visit-layout :is(.field label, .finder-form legend, .finder-budget label) {
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.visit-summary, .finder-results {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  overflow-wrap: anywhere;
+}
+.visit-summary-body, .finder-results { padding: clamp(20px, 2.2vw, 32px); }
+.visit-summary h2, .finder-results h2 { font-size: 1.8rem; }
+.visit-summary > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.05;
+  object-fit: cover;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.visit-summary dl {
+  display: grid;
+  gap: 12px;
+  font-size: .94rem;
+  margin: 18px 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.visit-summary dl div, .plan-heading, .visit-signin, .finder-order, .finder-budget div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: space-between;
+}
+.visit-summary dt { color: var(--muted); }
+.visit-summary dd { font-weight: 700; margin: 0; }
+.visit-summary h3 { font: 700 1rem/1.5 var(--font-sans); margin-bottom: 6px; }
+#cafe-3d { scroll-margin-top: calc(var(--nav-height) + 4px); }
+[data-theme='light'] :is(.visit-summary, .finder-results, .cafe-tour) {
+  box-shadow: 0 12px 36px -12px rgba(90, 47, 12, .2);
+}
+[data-theme='light'] .visit-layout :is(.slot-btn.active, .plan-toggle [aria-pressed=true], .finder-options input:checked + span) {
+  color: var(--on-brand);
+  border-color: var(--brand);
+  background: var(--brand);
+}
+[data-theme='light'] .visit-layout .select-tile.active {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 .5px var(--brand);
+}
+.reservation-form { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+.reservation-form .option-grid-2 { gap: 16px; }
+.reservation-form h2 {
+  font-size: 1.38rem;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reservation-form .field :is(input, select) { font-size: 1rem; min-width: 0; }
+.reservation-form .slot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reservation-form .slot-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px 10px;
+  padding: 12px 4px;
+  font-variant-numeric: tabular-nums;
+}
+.reservation-form .slot-btn span { font-size: .82rem; }
+.reservation-form .select-tile { align-content: start; }
+.reservation-form .select-tile span { font-size: .86rem; line-height: 1.55; }
+.visit-signin, .visit-section { padding-top: 22px; border-top: 1px solid var(--line); }
+.visit-signin p { font-size: .94rem; }
+.plan-heading { margin-bottom: 14px; }
+.plan-heading h2 { margin: 0; }
+.plan-toggle, .finder-options { display: flex; gap: 8px; }
+.plan-toggle button, .finder-options span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.plan-toggle button[aria-pressed=true], .finder-options input:checked + span {
+  background: var(--brand-tint);
+  border-color: var(--brand);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 .5px var(--brand);
+  font-weight: 800;
+}
+.plan-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.plan-key span { display: inline-flex; align-items: center; gap: 7px; }
+.plan-key span::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.plan-key .is-selected::before { background: var(--brass); }
+.plan-key .is-disabled::before { background: var(--muted-light); }
+.plan-areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.plan-area {
+  min-width: 0;
+  padding: 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.plan-area strong { font-size: .88rem; }
+.plan-area:first-child { grid-column: span 3; }
+.plan-area:nth-child(n+3) { grid-column: span 2; }
+.plan-tables { display: flex; gap: 9px; }
+.plan-tables button {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 3px;
+  border: 1px solid color-mix(in srgb, var(--success) 50%, transparent);
+  color: var(--success);
+  background: var(--success-bg);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  display: grid;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+.plan-tables b { font-size: .95rem; }
+.plan-tables button:disabled {
+  color: var(--muted);
+  background: var(--canvas);
+  border: 1px dashed var(--line-strong);
+  cursor: not-allowed;
+}
+.plan-tables [aria-pressed=true] { background: var(--brass); color: var(--espresso); border-color: var(--brass-dark); }
+.visit-layout :is(.slot-btn, .select-tile, .plan-toggle button, .plan-tables button):enabled:hover,
+.finder-options label:hover span { border-color: var(--brass-dark); }
+
+/* Brew preferences */
+.finder-page { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+.finder-form { display: grid; gap: 18px; }
+.finder-form fieldset { min-inline-size: 0; border: none; padding: 0; margin: 0; }
+.finder-form legend { padding: 0; margin-bottom: 7px; }
+.finder-options label { flex: 1; min-width: 0; position: relative; }
+.finder-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.finder-options input:focus-visible + span { outline: 2px solid var(--brass); outline-offset: 3px; }
+.finder-options span {
+  line-height: 1.35;
+  min-height: 45px;
+  height: 100%;
+  padding-inline: 5px;
+  text-align: center;
+  font-size: .93rem;
+}
+.finder-budget { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.finder-budget output { font-size: 1.12rem; color: var(--brand); font-weight: 800; }
+.finder-budget input { width: 100%; margin: 0; display: block; height: 30px; accent-color: var(--brand); cursor: pointer; }
+.finder-picture {
+  align-self: stretch;
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.finder-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.finder-results { scroll-margin-top: calc(var(--nav-height) + 16px); }
+.finder-results:focus { outline: none; }
+.finder-results > p { margin-top: 12px; }
+.finder-match {
+  display: grid;
+  grid-template-columns: clamp(80px, 9vw, 116px) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding-block: 20px;
+}
+.finder-match:last-child { padding-bottom: 0; }
+.finder-match + .finder-match { border-top: 1px solid var(--line); }
+.finder-match .cafe-img-wrap { aspect-ratio: 1; width: 100%; height: auto; border-radius: var(--r-md); }
+.finder-match h3 { font-size: 1.32rem; line-height: 1.35; }
+.finder-match a:hover { text-decoration: underline; }
+.finder-match p { font-size: .88rem; margin: 5px 0 10px; }
+.finder-order strong { color: var(--brand-deep); }
+
+@media (min-width: 961px) and (max-height: 800px) {
+  .finder-page { padding-top: 22px; }
+  .finder-page .visit-intro { margin-bottom: 18px; }
+  .finder-page .visit-intro h1 { font-size: clamp(2rem, 3.45vw, 2.75rem); margin: 4px 0; }
+  .finder-form { gap: 12px; }
+  .finder-form legend { margin-bottom: 5px; }
+}
+@media (max-width: 960px) {
+  .visit-layout { grid-template-columns: minmax(0, 1fr); max-width: 740px; }
+  .finder-picture, .visit-summary > img { display: none; }
+}
+@media (max-width: 640px) {
+  .visit-intro { margin-bottom: 22px; }
+  .visit-intro p { font-size: .95rem; }
+  .reservation-form .visit-when { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; }
+  .reservation-form .field :is(input, select) { padding-inline: 9px; }
+  .reservation-form .slot-btn { flex-direction: column; align-items: center; padding: 9px 3px; }
+  .reservation-form .slot-grid, .reservation-form .select-tile { gap: 8px; }
+  .plan-area { padding: 10px; }
+  .plan-area:nth-child(-n+2) { grid-column: 1 / -1; }
+  .plan-area:nth-child(2) { flex-direction: row; align-items: center; }
+  .plan-area:nth-child(2) .plan-tables { width: 31%; }
+  .plan-tables { gap: 6px; }
+  .finder-options { gap: 6px; }
+  .finder-options span { font-size: .86rem; }
+  .finder-match { gap: 12px; align-items: start; }
+  .finder-match h3 { font-size: 1.18rem; }
+  .finder-match .cafe-img-wrap { align-self: start; }
+  .visit-signin .btn { width: 100%; }
+}
+@media (max-width: 375px) {
+  .reservation-form .visit-when { grid-template-columns: minmax(0, 1fr); }
+  .plan-area:nth-child(n+3) { grid-column: 1 / -1; }
+  .finder-options span { padding-inline: 3px; font-size: .82rem; }
+  .finder-results { padding: 15px; }
+  .finder-match { grid-template-columns: 64px minmax(0, 1fr); }
+}
