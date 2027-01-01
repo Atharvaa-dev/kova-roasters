@@ -1,6 +1,6 @@
 # Kova Roasters
 
-**[Open the live demo](https://kova-roasters.onrender.com/)** · The first visit after inactivity may take a few minutes. Please use sample details.
+**[Open the live demo](https://kova-roasters.vercel.app/)** · Browse the menu immediately. Sign-in, orders and reservations may take a few minutes to start after inactivity. Please use sample details.
 
 A full-stack café ordering and table reservation app built with **Java, Spring Boot, MySQL and React**. Customers customize drinks in 3D, baristas manage a live queue, and staff track sales and stock.
 
@@ -137,7 +137,9 @@ The [Redis checks](docs/redis.md#verification) and [MySQL race tests](docs/mysql
 
 [Deploy a copy on Render](https://render.com/deploy?repo=https://github.com/Atharvaa-dev/kova-roasters) using the [free web service configuration](render.yaml). The Docker build bundles React with Spring Boot. The `portfolio` profile starts an in-memory H2 database with the menu, promos and rewards. MySQL and Redis are optional for local development and are not needed for this deployment.
 
-Register with fictional details to try checkout and reservations. The local demo logins are disabled on this profile. Accounts, orders and reservations disappear on restart. The [free service](https://render.com/docs/free) can sleep after 15 minutes of inactivity. Deploy later commits manually from Render.
+The public demo serves React from Vercel and forwards `/api/v1` to Spring Boot on Render. The [free Java service](https://render.com/docs/free) can sleep after 15 minutes of inactivity. Visitors can browse a bundled sample menu while the database loads. Prices are estimates until Java responds. The app never queues orders or bookings during startup.
+
+Register with fictional details to try checkout and reservations. The local demo logins are disabled on this profile. Accounts, orders and reservations disappear on restart. Vercel deploys the `frontend` directory from `main`. Deploy backend changes manually on Render. For your own Vercel deployment, change the API destination in [frontend/vercel.json](frontend/vercel.json) to your Render service.
 
 ### Continuous integration
 
