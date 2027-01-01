@@ -1,3 +1,4 @@
+import { useStartup } from '../api/startup';
 import { useEffect, useState, useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Box, Camera, CalendarDays, Clock, MapPin, Sparkles } from 'lucide-react';
@@ -42,6 +43,7 @@ export default function HomePage() {
   const [expRef, showExp3D] = useNearViewport();
   const [storyRef, showStory] = useNearViewport();
   const [visitRef, showReviews] = useNearViewport();
+  const ready = useStartup() === 'ready';
   const [interactive, setInteractive] = useState(false);
   const [reviewItems, setReviewItems] = useState([]);
   const { favoriteIds, toggleFavorite } = useAuth();
@@ -60,7 +62,7 @@ export default function HomePage() {
     }
     load();
     return () => { active = false; };
-  }, []);
+  }, [ready]);
 
   useEffect(() => {
     if (!showReviews || !reviewItems.length) return;

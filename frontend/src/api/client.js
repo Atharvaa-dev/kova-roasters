@@ -1,4 +1,7 @@
 import { createMockServer } from './mockServer';
+import { instantMenu, isReady } from './startup';
+import { createLocalMenu } from './localMenu';
+import { createMenuSeed } from '../data/seedData';
 import { httpRequest, httpDownloadText, getStoredToken, API_BASE_URL } from './httpClient';
 
 const API_MODE = import.meta.env.VITE_API_MODE || 'http';
@@ -44,7 +47,7 @@ export const authApi =
         logoutCookie: () => httpRequest('/auth/logout', { method: 'POST' }).catch(() => null),
       };
 
-export const menuApi =
+const liveMenu =
   API_MODE === 'mock'
     ? {
         getCategories: () => mock.menu.getCategories(),
@@ -61,6 +64,21 @@ export const menuApi =
         quote: (menuItemId, payload, signal) =>
           httpRequest(`/menu/${menuItemId}/quote`, { method: 'POST', body: payload, signal }),
       };
+
+function withInstantMenu(live) {
+  const catalog = { ...createMenuSeed(), reviews: [] };
+  const local = createLocalMenu(() => catalog);
+  return Object.fromEntries(Object.keys(live).map((key) => [
+    key, async (...args) => {
+      if (isReady()) return live[key](...args);
+      const result = await local[key](...args);
+      if (key === 'getBySlug') return { ...result, sample: true };
+      return key === 'quote' ? { ...result, estimated: true } : result;
+    },
+  ]));
+}
+
+export const menuApi = instantMenu ? withInstantMenu(liveMenu) : liveMenu;
 
 export const cartApi =
   API_MODE === 'mock'

@@ -1,3 +1,4 @@
+import { useStartup } from '../api/startup';
 import { useEffect, useState, useMemo, useRef, lazy, Suspense } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Heart, Minus, Plus, Trash2, CheckCircle2, Box, Camera, Layers } from 'lucide-react';
@@ -42,6 +43,7 @@ export default function MenuDetailPage() {
   const quoteReqRef = useRef(0);
 
   const { user, isAdmin, favoriteIds, toggleFavorite } = useAuth();
+  const ready = useStartup() === 'ready';
   const { addItem } = useCart();
   const { showToast } = useToast();
 
@@ -77,6 +79,16 @@ export default function MenuDetailPage() {
     return () => { active = false; };
   }, [slug]);
 
+  // Refresh availability without resetting a visitor's choices.
+  useEffect(() => {
+    if (!ready || item?.slug !== slug || !item.sample) return;
+    let active = true;
+    menuApi.getBySlug(slug).then((live) => {
+      if (active) setItem(live);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [ready, slug, item]);
+
   // Validate displayed unit price against backend quote endpoint (graceful local fallback while loading)
   useEffect(() => {
     if (!item?.id) return undefined;
@@ -91,7 +103,7 @@ export default function MenuDetailPage() {
         if (quoteReqRef.current === seq) setQuotePrice(null);
       });
     return () => ctrl.abort();
-  }, [item?.id, selected, quantity]);
+  }, [item?.id, selected, quantity, ready]);
 
   const unitPrice = item
     ? quotePrice ?? calculateUnitPrice(item.price, item.customizationType, selected)

@@ -1,3 +1,4 @@
+import { useStartup } from '../../api/startup';
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -100,6 +101,7 @@ export default function BeverageExperience({
   const quoteSeqRef = useRef(0);
   const optsInitRef = useRef(false);
 
+  const ready = useStartup() === 'ready';
   const { isDark } = useTheme();
   const { favoriteIds, toggleFavorite } = useAuth();
   const { addItem } = useCart();
@@ -140,7 +142,7 @@ export default function BeverageExperience({
     return () => {
       active = false;
     };
-  }, []);
+  }, [ready]);
 
   // Fetch server-validated price quote with AbortController + sequence guard
   useEffect(() => {
@@ -167,7 +169,7 @@ export default function BeverageExperience({
         if (quoteSeqRef.current === reqId) setQuoteLoading(false);
       });
     return () => controller.abort();
-  }, [product?.id, currentOptions, quantity]);
+  }, [product?.id, currentOptions, quantity, ready]);
 
   // Mount ONE reusable WebGL scene controller across all drink switches
   useEffect(() => {
@@ -560,7 +562,7 @@ export default function BeverageExperience({
         <div className="bev-purchase-bar">
           <div className="bev-price-col">
             <span className="bev-price-label">
-              {quoteLoading ? 'Validating price…' : quoteError ? 'Price unavailable' : 'Server-verified total'}
+              {quoteLoading ? 'Validating price…' : quoteError ? 'Price unavailable' : quote?.estimated ? 'Estimated total' : 'Server-verified total'}
             </span>
             <AnimatePresence mode="wait">
               <motion.strong

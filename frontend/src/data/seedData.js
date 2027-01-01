@@ -14,7 +14,7 @@ function daysFromNowDate(days) {
   return d.toISOString().slice(0, 10);
 }
 
-export function createSeedDatabase() {
+export function createMenuSeed() {
   const categories = [
     { id: 1, name: 'Espresso & Classics', slug: 'espresso-classics', description: 'Balanced house-blend shots and velvety microfoam.', displayOrder: 1 },
     { id: 2, name: 'Signature Brews', slug: 'signature-brews', description: 'House-crafted originals inspired by coastal Mumbai.', displayOrder: 2 },
@@ -378,6 +378,11 @@ export function createSeedDatabase() {
     },
   ];
 
+  return { categories, menuItems };
+}
+
+export function createSeedDatabase() {
+  const { categories, menuItems } = createMenuSeed();
   const users = [
     {
       id: 1,

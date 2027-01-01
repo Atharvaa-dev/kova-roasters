@@ -1,3 +1,4 @@
+import { useStartup } from '../api/startup';
 import { useEffect, useState, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -18,6 +19,7 @@ const DIETARY_CHIPS = [
 
 export default function MenuPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const ready = useStartup() === 'ready';
   const [categories, setCategories] = useState([]);
   const [allItems, setAllItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -47,7 +49,7 @@ export default function MenuPage() {
 
   useEffect(() => {
     menuApi.getCategories().then(setCategories).catch(() => setCategories([]));
-  }, []);
+  }, [ready]);
 
   useEffect(() => {
     const tab = activeCategory.current;
@@ -117,7 +119,7 @@ export default function MenuPage() {
         if (active) setLoading(false);
       });
     return () => { active = false; };
-  }, [category, debouncedQuery, dietary, icedOnly, bestsellerOnly, caffeineFree, sort]);
+  }, [category, debouncedQuery, dietary, icedOnly, bestsellerOnly, caffeineFree, sort, ready]);
 
   const items = useMemo(() => {
     return allItems.filter((it) => {

@@ -1,3 +1,5 @@
+import { isReady, waitForServer } from './startup';
+
 export class ApiError extends Error {
   constructor(status, message, fieldErrors = null) {
     super(message || 'Request failed');
@@ -29,6 +31,10 @@ export function setStoredToken(token) {
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 
 export async function httpRequest(path, { method = 'GET', body, token, signal } = {}) {
+  // Only reads may wait. Never queue or replay an order, login or booking.
+  if (!isReady() && (method !== 'GET' || !(await waitForServer()))) {
+    throw new ApiError(503, 'The demo server is starting or unavailable. Please try again shortly.');
+  }
   const headers = { Accept: 'application/json' };
   const authToken = token !== undefined ? token : getStoredToken();
   if (authToken) {
@@ -53,6 +59,9 @@ export async function httpRequest(path, { method = 'GET', body, token, signal } 
   }
 
   if (res.status === 204) return null;
+  if (res.ok && res.headers.get('content-type')?.includes('text/html')) {
+    throw new ApiError(503, 'The demo server is starting. Please try again shortly.');
+  }
 
   let data = null;
   const contentType = res.headers.get('content-type') || '';

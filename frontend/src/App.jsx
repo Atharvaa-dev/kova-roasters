@@ -1,3 +1,4 @@
+import { useStartup } from './api/startup';
 import { useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -73,6 +74,7 @@ function NotFoundPage() {
 }
 
 export default function App() {
+  const startup = useStartup();
   const location = useLocation();
 
   return (
@@ -80,8 +82,12 @@ export default function App() {
       <ScrollProgress />
       <ScrollToTop />
       {import.meta.env.VITE_PORTFOLIO_DEMO === 'true' && (
-        <aside className="portfolio-notice no-print">
-          <strong>Portfolio demo</strong> · Use sample details. Orders and bookings are simulated and reset on restart.
+        <aside className="portfolio-notice no-print" role="status">
+          <strong>Portfolio demo</strong> · {startup === 'warming'
+            ? 'Browse the sample menu while ordering and reservations start up. Prices are estimates.'
+            : startup === 'offline'
+              ? 'Sample menu only. Ordering and reservations are unavailable. Refresh to retry.'
+              : 'Use sample details. Orders and bookings are simulated and reset on restart.'}
         </aside>
       )}
       <Navbar />
